@@ -1,0 +1,1511 @@
+{
+ "bundleid": "com.ali.xm5.ui",
+ "log": {
+  "level": "info",
+  "internal": true
+ },
+ "colours": {
+  "card": "#8080801A",
+  "field": "#8080802E"
+ },
+ "window": {
+  "title": "XM5",
+  "movablebybackground": true,
+  "size": {
+   "width": 700,
+   "height": 470
+  },
+  "padding": 0,
+  "root": {
+   "id": "root",
+   "type": "view",
+   "layout": "flex",
+   "padding": 14,
+   "background": "windowBackgroundColor",
+   "rows": 4,
+   "cols": 1,
+   "spacing": 10,
+   "events": [
+    {
+     "triggers": "launched",
+     "action": {
+      "type": "script",
+      "src": "panel",
+      "args": [
+       "read"
+      ],
+      "async": true
+     }
+    }
+   ],
+   "shortcuts": [
+    {
+     "shortcut": "⌘1",
+     "action": [
+      {
+       "type": "json",
+       "src": {
+        "update": {
+         "ids": {
+          "status": {
+           "text": "Applying…",
+           "colour": "secondaryLabelColor"
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "script",
+       "src": "panel",
+       "args": [
+        "set",
+        "mode",
+        "nc"
+       ],
+       "async": true
+      }
+     ]
+    },
+    {
+     "shortcut": "⌘2",
+     "action": [
+      {
+       "type": "json",
+       "src": {
+        "update": {
+         "ids": {
+          "status": {
+           "text": "Applying…",
+           "colour": "secondaryLabelColor"
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "script",
+       "src": "panel",
+       "args": [
+        "set",
+        "mode",
+        "ambient"
+       ],
+       "async": true
+      }
+     ]
+    },
+    {
+     "shortcut": "⌘3",
+     "action": [
+      {
+       "type": "json",
+       "src": {
+        "update": {
+         "ids": {
+          "status": {
+           "text": "Applying…",
+           "colour": "secondaryLabelColor"
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "script",
+       "src": "panel",
+       "args": [
+        "set",
+        "mode",
+        "off"
+       ],
+       "async": true
+      }
+     ]
+    },
+    {
+     "shortcut": "⌘S",
+     "action": [
+      {
+       "type": "json",
+       "src": {
+        "update": {
+         "ids": {
+          "status": {
+           "text": "Applying…",
+           "colour": "secondaryLabelColor"
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "script",
+       "src": "panel",
+       "args": [
+        "toggle",
+        "chat"
+       ],
+       "async": true
+      }
+     ]
+    },
+    {
+     "shortcut": "⌘D",
+     "action": [
+      {
+       "type": "json",
+       "src": {
+        "update": {
+         "ids": {
+          "status": {
+           "text": "Applying…",
+           "colour": "secondaryLabelColor"
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "script",
+       "src": "panel",
+       "args": [
+        "toggle",
+        "dsee"
+       ],
+       "async": true
+      }
+     ]
+    },
+    {
+     "shortcut": "⌘↩",
+     "action": [
+      {
+       "type": "json",
+       "src": {
+        "update": {
+         "ids": {
+          "status": {
+           "text": "Sending EQ…",
+           "colour": "secondaryLabelColor"
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "script",
+       "src": "panel",
+       "args": [
+        "apply"
+       ],
+       "async": true
+      }
+     ]
+    },
+    {
+     "shortcut": "⌘R",
+     "action": [
+      {
+       "type": "json",
+       "src": {
+        "update": {
+         "ids": {
+          "status": {
+           "text": "Reading…",
+           "colour": "secondaryLabelColor"
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "script",
+       "src": "panel",
+       "args": [
+        "read"
+       ],
+       "async": true
+      }
+     ]
+    }
+   ],
+   "components": [
+    {
+     "type": "view",
+     "layout": "inline",
+     "spacing": 8,
+     "components": [
+      {
+       "type": "label",
+       "text": "WH-1000XM5",
+       "colour": "labelColor",
+       "font": {
+        "size": 20,
+        "weight": "semibold"
+       },
+       "constraints": {
+        "size": {
+         "width": 320
+        }
+       }
+      },
+      {
+       "type": "label",
+       "text": "",
+       "colour": "secondaryLabelColor",
+       "font": {
+        "size": 14
+       },
+       "constraints": {
+        "size": {
+         "width": 320
+        }
+       },
+       "id": "info",
+       "textalign": "right"
+      }
+     ],
+     "constraints": {
+      "grid": {
+       "row": 0,
+       "col": 0
+      }
+     }
+    },
+    {
+     "type": "view",
+     "layout": "inline",
+     "direction": "vertical",
+     "spacing": 10,
+     "components": [
+      {
+       "type": "view",
+       "layout": "inline",
+       "spacing": 8,
+       "components": [
+        {
+         "type": "label",
+         "text": "Noise control",
+         "colour": "secondaryLabelColor",
+         "font": {
+          "size": 12
+         },
+         "constraints": {
+          "size": {
+           "width": 100
+          }
+         }
+        },
+        {
+         "type": "button",
+         "text": "Noise cancelling",
+         "constraints": {
+          "size": {
+           "width": 160
+          }
+         },
+         "events": [
+          {
+           "triggers": "actioned",
+           "action": [
+            {
+             "type": "json",
+             "src": {
+              "update": {
+               "ids": {
+                "status": {
+                 "text": "Applying…",
+                 "colour": "secondaryLabelColor"
+                }
+               }
+              }
+             }
+            },
+            {
+             "type": "script",
+             "src": "panel",
+             "args": [
+              "set",
+              "mode",
+              "nc"
+             ],
+             "async": true
+            }
+           ]
+          }
+         ],
+         "id": "m_nc"
+        },
+        {
+         "type": "button",
+         "text": "Ambient",
+         "constraints": {
+          "size": {
+           "width": 120
+          }
+         },
+         "events": [
+          {
+           "triggers": "actioned",
+           "action": [
+            {
+             "type": "json",
+             "src": {
+              "update": {
+               "ids": {
+                "status": {
+                 "text": "Applying…",
+                 "colour": "secondaryLabelColor"
+                }
+               }
+              }
+             }
+            },
+            {
+             "type": "script",
+             "src": "panel",
+             "args": [
+              "set",
+              "mode",
+              "ambient"
+             ],
+             "async": true
+            }
+           ]
+          }
+         ],
+         "id": "m_ambient"
+        },
+        {
+         "type": "button",
+         "text": "Off",
+         "constraints": {
+          "size": {
+           "width": 90
+          }
+         },
+         "events": [
+          {
+           "triggers": "actioned",
+           "action": [
+            {
+             "type": "json",
+             "src": {
+              "update": {
+               "ids": {
+                "status": {
+                 "text": "Applying…",
+                 "colour": "secondaryLabelColor"
+                }
+               }
+              }
+             }
+            },
+            {
+             "type": "script",
+             "src": "panel",
+             "args": [
+              "set",
+              "mode",
+              "off"
+             ],
+             "async": true
+            }
+           ]
+          }
+         ],
+         "id": "m_off"
+        },
+        {
+         "type": "label",
+         "text": "",
+         "colour": "secondaryLabelColor",
+         "font": {
+          "size": 12
+         },
+         "constraints": {
+          "size": {
+           "width": 114
+          }
+         }
+        }
+       ]
+      },
+      {
+       "type": "view",
+       "layout": "inline",
+       "spacing": 8,
+       "components": [
+        {
+         "type": "label",
+         "text": "Ambient level",
+         "colour": "secondaryLabelColor",
+         "font": {
+          "size": 12
+         },
+         "constraints": {
+          "size": {
+           "width": 100
+          }
+         }
+        },
+        {
+         "type": "button",
+         "text": "Low",
+         "constraints": {
+          "size": {
+           "width": 90
+          }
+         },
+         "events": [
+          {
+           "triggers": "actioned",
+           "action": [
+            {
+             "type": "json",
+             "src": {
+              "update": {
+               "ids": {
+                "status": {
+                 "text": "Applying…",
+                 "colour": "secondaryLabelColor"
+                }
+               }
+              }
+             }
+            },
+            {
+             "type": "script",
+             "src": "panel",
+             "args": [
+              "set",
+              "level",
+              "5"
+             ],
+             "async": true
+            }
+           ]
+          }
+         ],
+         "id": "l_5"
+        },
+        {
+         "type": "button",
+         "text": "Medium",
+         "constraints": {
+          "size": {
+           "width": 90
+          }
+         },
+         "events": [
+          {
+           "triggers": "actioned",
+           "action": [
+            {
+             "type": "json",
+             "src": {
+              "update": {
+               "ids": {
+                "status": {
+                 "text": "Applying…",
+                 "colour": "secondaryLabelColor"
+                }
+               }
+              }
+             }
+            },
+            {
+             "type": "script",
+             "src": "panel",
+             "args": [
+              "set",
+              "level",
+              "12"
+             ],
+             "async": true
+            }
+           ]
+          }
+         ],
+         "id": "l_12"
+        },
+        {
+         "type": "button",
+         "text": "High",
+         "constraints": {
+          "size": {
+           "width": 90
+          }
+         },
+         "events": [
+          {
+           "triggers": "actioned",
+           "action": [
+            {
+             "type": "json",
+             "src": {
+              "update": {
+               "ids": {
+                "status": {
+                 "text": "Applying…",
+                 "colour": "secondaryLabelColor"
+                }
+               }
+              }
+             }
+            },
+            {
+             "type": "script",
+             "src": "panel",
+             "args": [
+              "set",
+              "level",
+              "20"
+             ],
+             "async": true
+            }
+           ]
+          }
+         ],
+         "id": "l_20"
+        },
+        {
+         "type": "button",
+         "text": "Focus on voice",
+         "constraints": {
+          "size": {
+           "width": 170
+          }
+         },
+         "events": [
+          {
+           "triggers": "actioned",
+           "action": [
+            {
+             "type": "json",
+             "src": {
+              "update": {
+               "ids": {
+                "status": {
+                 "text": "Applying…",
+                 "colour": "secondaryLabelColor"
+                }
+               }
+              }
+             }
+            },
+            {
+             "type": "script",
+             "src": "panel",
+             "args": [
+              "toggle",
+              "voice"
+             ],
+             "async": true
+            }
+           ]
+          }
+         ],
+         "id": "s_voice"
+        },
+        {
+         "type": "label",
+         "text": "",
+         "colour": "secondaryLabelColor",
+         "font": {
+          "size": 12
+         },
+         "constraints": {
+          "size": {
+           "width": 36
+          }
+         }
+        }
+       ]
+      },
+      {
+       "type": "view",
+       "layout": "inline",
+       "spacing": 8,
+       "components": [
+        {
+         "type": "label",
+         "text": "Extras",
+         "colour": "secondaryLabelColor",
+         "font": {
+          "size": 12
+         },
+         "constraints": {
+          "size": {
+           "width": 100
+          }
+         }
+        },
+        {
+         "type": "button",
+         "text": "Speak-to-Chat",
+         "constraints": {
+          "size": {
+           "width": 170
+          }
+         },
+         "events": [
+          {
+           "triggers": "actioned",
+           "action": [
+            {
+             "type": "json",
+             "src": {
+              "update": {
+               "ids": {
+                "status": {
+                 "text": "Applying…",
+                 "colour": "secondaryLabelColor"
+                }
+               }
+              }
+             }
+            },
+            {
+             "type": "script",
+             "src": "panel",
+             "args": [
+              "toggle",
+              "chat"
+             ],
+             "async": true
+            }
+           ]
+          }
+         ],
+         "id": "s_chat"
+        },
+        {
+         "type": "button",
+         "text": "DSEE Extreme",
+         "constraints": {
+          "size": {
+           "width": 170
+          }
+         },
+         "events": [
+          {
+           "triggers": "actioned",
+           "action": [
+            {
+             "type": "json",
+             "src": {
+              "update": {
+               "ids": {
+                "status": {
+                 "text": "Applying…",
+                 "colour": "secondaryLabelColor"
+                }
+               }
+              }
+             }
+            },
+            {
+             "type": "script",
+             "src": "panel",
+             "args": [
+              "toggle",
+              "dsee"
+             ],
+             "async": true
+            }
+           ]
+          }
+         ],
+         "id": "s_dsee"
+        },
+        {
+         "type": "label",
+         "text": "",
+         "colour": "secondaryLabelColor",
+         "font": {
+          "size": 12
+         },
+         "constraints": {
+          "size": {
+           "width": 152
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "padding": 12,
+     "background": "card",
+     "cornerradius": 10,
+     "constraints": {
+      "grid": {
+       "row": 1,
+       "col": 0,
+       "colweight": 1.0
+      }
+     }
+    },
+    {
+     "type": "view",
+     "layout": "inline",
+     "direction": "vertical",
+     "spacing": 10,
+     "components": [
+      {
+       "type": "view",
+       "layout": "inline",
+       "spacing": 8,
+       "components": [
+        {
+         "type": "label",
+         "text": "EQ preset",
+         "colour": "secondaryLabelColor",
+         "font": {
+          "size": 12
+         },
+         "constraints": {
+          "size": {
+           "width": 100
+          }
+         }
+        },
+        {
+         "id": "preset",
+         "type": "picker",
+         "selected": "off",
+         "constraints": {
+          "size": {
+           "width": 130
+          }
+         },
+         "items": [
+          {
+           "text": "Off",
+           "value": "off"
+          },
+          {
+           "text": "Bright",
+           "value": "bright"
+          },
+          {
+           "text": "Excited",
+           "value": "excited"
+          },
+          {
+           "text": "Mellow",
+           "value": "mellow"
+          },
+          {
+           "text": "Relaxed",
+           "value": "relaxed"
+          },
+          {
+           "text": "Vocal",
+           "value": "vocal"
+          },
+          {
+           "text": "Treble Boost",
+           "value": "treble"
+          },
+          {
+           "text": "Bass Boost",
+           "value": "bass"
+          },
+          {
+           "text": "Speech",
+           "value": "speech"
+          },
+          {
+           "text": "Manual",
+           "value": "manual"
+          },
+          {
+           "text": "Custom 1",
+           "value": "custom1"
+          },
+          {
+           "text": "Custom 2",
+           "value": "custom2"
+          }
+         ],
+         "events": [
+          {
+           "triggers": "changed",
+           "action": [
+            {
+             "type": "json",
+             "src": {
+              "update": {
+               "ids": {
+                "status": {
+                 "text": "Applying…",
+                 "colour": "secondaryLabelColor"
+                }
+               }
+              }
+             }
+            },
+            {
+             "type": "script",
+             "src": "panel",
+             "args": [
+              "set",
+              "preset",
+              "{value:self.selected.value}"
+             ],
+             "async": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "button",
+         "text": "Load suggested EQ",
+         "constraints": {
+          "size": {
+           "width": 160
+          }
+         },
+         "events": [
+          {
+           "triggers": "actioned",
+           "action": {
+            "type": "script",
+            "src": "panel",
+            "args": [
+             "suggest"
+            ],
+            "async": true
+           }
+          }
+         ]
+        },
+        {
+         "type": "button",
+         "text": "Apply EQ  ⌘↩",
+         "constraints": {
+          "size": {
+           "width": 130
+          }
+         },
+         "events": [
+          {
+           "triggers": "actioned",
+           "action": [
+            {
+             "type": "json",
+             "src": {
+              "update": {
+               "ids": {
+                "status": {
+                 "text": "Sending EQ…",
+                 "colour": "secondaryLabelColor"
+                }
+               }
+              }
+             }
+            },
+            {
+             "type": "script",
+             "src": "panel",
+             "args": [
+              "apply"
+             ],
+             "async": true
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "label",
+         "text": "",
+         "colour": "secondaryLabelColor",
+         "font": {
+          "size": 12
+         },
+         "constraints": {
+          "size": {
+           "width": 64
+          }
+         }
+        }
+       ]
+      },
+      {
+       "type": "view",
+       "layout": "inline",
+       "spacing": 8,
+       "components": [
+        {
+         "type": "view",
+         "layout": "inline",
+         "direction": "vertical",
+         "spacing": 4,
+         "components": [
+          {
+           "type": "label",
+           "text": "Clear Bass",
+           "colour": "secondaryLabelColor",
+           "font": {
+            "size": 11
+           },
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "textalign": "center"
+          },
+          {
+           "type": "button",
+           "text": "+",
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "panel",
+              "args": [
+               "band",
+               "0",
+               "1"
+              ],
+              "async": true
+             }
+            }
+           ]
+          },
+          {
+           "type": "label",
+           "text": "0",
+           "colour": "labelColor",
+           "font": {
+            "size": 18
+           },
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "id": "b_0",
+           "textalign": "center"
+          },
+          {
+           "type": "button",
+           "text": "−",
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "panel",
+              "args": [
+               "band",
+               "0",
+               "-1"
+              ],
+              "async": true
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "view",
+         "layout": "inline",
+         "direction": "vertical",
+         "spacing": 4,
+         "components": [
+          {
+           "type": "label",
+           "text": "400 Hz",
+           "colour": "secondaryLabelColor",
+           "font": {
+            "size": 11
+           },
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "textalign": "center"
+          },
+          {
+           "type": "button",
+           "text": "+",
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "panel",
+              "args": [
+               "band",
+               "1",
+               "1"
+              ],
+              "async": true
+             }
+            }
+           ]
+          },
+          {
+           "type": "label",
+           "text": "0",
+           "colour": "labelColor",
+           "font": {
+            "size": 18
+           },
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "id": "b_1",
+           "textalign": "center"
+          },
+          {
+           "type": "button",
+           "text": "−",
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "panel",
+              "args": [
+               "band",
+               "1",
+               "-1"
+              ],
+              "async": true
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "view",
+         "layout": "inline",
+         "direction": "vertical",
+         "spacing": 4,
+         "components": [
+          {
+           "type": "label",
+           "text": "1 kHz",
+           "colour": "secondaryLabelColor",
+           "font": {
+            "size": 11
+           },
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "textalign": "center"
+          },
+          {
+           "type": "button",
+           "text": "+",
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "panel",
+              "args": [
+               "band",
+               "2",
+               "1"
+              ],
+              "async": true
+             }
+            }
+           ]
+          },
+          {
+           "type": "label",
+           "text": "0",
+           "colour": "labelColor",
+           "font": {
+            "size": 18
+           },
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "id": "b_2",
+           "textalign": "center"
+          },
+          {
+           "type": "button",
+           "text": "−",
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "panel",
+              "args": [
+               "band",
+               "2",
+               "-1"
+              ],
+              "async": true
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "view",
+         "layout": "inline",
+         "direction": "vertical",
+         "spacing": 4,
+         "components": [
+          {
+           "type": "label",
+           "text": "2.5 kHz",
+           "colour": "secondaryLabelColor",
+           "font": {
+            "size": 11
+           },
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "textalign": "center"
+          },
+          {
+           "type": "button",
+           "text": "+",
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "panel",
+              "args": [
+               "band",
+               "3",
+               "1"
+              ],
+              "async": true
+             }
+            }
+           ]
+          },
+          {
+           "type": "label",
+           "text": "0",
+           "colour": "labelColor",
+           "font": {
+            "size": 18
+           },
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "id": "b_3",
+           "textalign": "center"
+          },
+          {
+           "type": "button",
+           "text": "−",
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "panel",
+              "args": [
+               "band",
+               "3",
+               "-1"
+              ],
+              "async": true
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "view",
+         "layout": "inline",
+         "direction": "vertical",
+         "spacing": 4,
+         "components": [
+          {
+           "type": "label",
+           "text": "6.3 kHz",
+           "colour": "secondaryLabelColor",
+           "font": {
+            "size": 11
+           },
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "textalign": "center"
+          },
+          {
+           "type": "button",
+           "text": "+",
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "panel",
+              "args": [
+               "band",
+               "4",
+               "1"
+              ],
+              "async": true
+             }
+            }
+           ]
+          },
+          {
+           "type": "label",
+           "text": "0",
+           "colour": "labelColor",
+           "font": {
+            "size": 18
+           },
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "id": "b_4",
+           "textalign": "center"
+          },
+          {
+           "type": "button",
+           "text": "−",
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "panel",
+              "args": [
+               "band",
+               "4",
+               "-1"
+              ],
+              "async": true
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "view",
+         "layout": "inline",
+         "direction": "vertical",
+         "spacing": 4,
+         "components": [
+          {
+           "type": "label",
+           "text": "16 kHz",
+           "colour": "secondaryLabelColor",
+           "font": {
+            "size": 11
+           },
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "textalign": "center"
+          },
+          {
+           "type": "button",
+           "text": "+",
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "panel",
+              "args": [
+               "band",
+               "5",
+               "1"
+              ],
+              "async": true
+             }
+            }
+           ]
+          },
+          {
+           "type": "label",
+           "text": "0",
+           "colour": "labelColor",
+           "font": {
+            "size": 18
+           },
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "id": "b_5",
+           "textalign": "center"
+          },
+          {
+           "type": "button",
+           "text": "−",
+           "constraints": {
+            "size": {
+             "width": 96
+            }
+           },
+           "events": [
+            {
+             "triggers": "actioned",
+             "action": {
+              "type": "script",
+              "src": "panel",
+              "args": [
+               "band",
+               "5",
+               "-1"
+              ],
+              "async": true
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "padding": 12,
+     "background": "card",
+     "cornerradius": 10,
+     "constraints": {
+      "grid": {
+       "row": 2,
+       "col": 0,
+       "colweight": 1.0
+      }
+     }
+    },
+    {
+     "type": "view",
+     "layout": "inline",
+     "direction": "vertical",
+     "spacing": 3,
+     "components": [
+      {
+       "type": "label",
+       "text": "Reading…",
+       "colour": "secondaryLabelColor",
+       "font": {
+        "size": 12
+       },
+       "constraints": {
+        "size": {
+         "width": 660
+        }
+       },
+       "id": "status"
+      },
+      {
+       "type": "label",
+       "text": "⌘1 / ⌘2 / ⌘3 noise control   ⌘S Speak-to-Chat   ⌘D DSEE   ⌘R refresh",
+       "colour": "tertiaryLabelColor",
+       "font": {
+        "size": 11
+       },
+       "constraints": {
+        "size": {
+         "width": 660
+        }
+       }
+      }
+     ],
+     "constraints": {
+      "grid": {
+       "row": 3,
+       "col": 0
+      }
+     }
+    }
+   ]
+  }
+ }
+}

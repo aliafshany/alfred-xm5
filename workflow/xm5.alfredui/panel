@@ -1,0 +1,132 @@
+#!/usr/bin/python3
+"""XM5 panel backend: runs the xm5 helper and prints Alfred UI JSON actions.
+
+  read                          read the headphones
+  set KEY VALUE [KEY VALUE ..]  change settings
+  toggle chat|dsee|voice        flip a switch
+  band INDEX STEP               change the EQ draft only (nothing is sent)
+  suggest                       load the suggested EQ into the draft
+  apply                         send the EQ draft (saved in the Manual preset)
+"""
+import fcntl
+import json
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.expanduser("~/Library/Application Support/Alfred/Workflow Data/com.ali.xm5")
+STATE = os.path.join(DATA, "state.json")
+# AutoEq's correction (RTINGS data) squeezed into Sony's bands: a starting point.
+SUGGESTED = [-2, 0, 3, 0, 1, 3]
+MODES = {"nc": "Noise cancelling", "ambient": "Ambient", "off": "Off"}
+LEVELS = {5: "Low", 12: "Medium", 20: "High"}
+SWITCHES = {"voice": "Focus on voice", "chat": "Speak-to-Chat", "dsee": "DSEE Extreme"}
+
+
+def load():
+    try:
+        with open(STATE) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def save(state):
+    with open(STATE + ".tmp", "w") as f:
+        json.dump(state, f)
+    os.replace(STATE + ".tmp", STATE)
+
+
+def helper(*args):
+    # Alfred has no Bluetooth permission to pass on, so the helper is an app of
+    # its own, started through Launch Services, and answers through a file.
+    out = os.path.join(DATA, "reply.json")
+    open(out, "w").close()
+    r = subprocess.run(["/usr/bin/open", "-n", "-g", "-W", "--stdout", out,
+                        os.path.join(HERE, "XM5 Helper.app"), "--args", *args], capture_output=True, text=True, timeout=90)
+    try:
+        with open(out) as f:
+            return json.load(f)
+    except ValueError:
+        return {"error": "The XM5 helper gave no answer. " + r.stderr.strip()[:120]}
+
+
+def mark(on, text):
+    return ("● " if on else "") + text
+
+
+def show(s, note=None, error=False):
+    ids = {}
+    if "mode" in s:
+        for key, text in MODES.items():
+            ids["m_" + key] = {"text": mark(s["mode"] == key, text)}
+        for level, text in LEVELS.items():
+            ids["l_%d" % level] = {"text": mark(s["level"] == level, text)}
+    for key, text in SWITCHES.items():
+        if key in s:
+            ids["s_" + key] = {"text": "%s: %s" % (text, "On" if s[key] else "Off")}
+    if "preset" in s:
+        ids["preset"] = {"selected": s["preset"]}
+    draft = s.get("draft") or s.get("eq")
+    if draft:
+        for i, v in enumerate(draft):
+            ids["b_%d" % i] = {"text": "%+d" % v if v else "0"}
+    if "battery" in s:
+        ids["info"] = {"text": "%d%%%s  ·  %s" % (s["battery"], " charging" if s.get("charging") else "",
+                                                  s.get("codec", ""))}
+    if note is None:
+        note = "EQ changed here, not sent yet. Press Apply." if draft and draft != s.get("eq") else "Up to date"
+    ids["status"] = {"text": note, "colour": "systemRedColor" if error else "secondaryLabelColor"}
+    print(json.dumps({"update": {"ids": ids}}, ensure_ascii=False))
+
+
+def main():
+    cmd, args = sys.argv[1], sys.argv[2:]
+    os.makedirs(DATA, exist_ok=True)
+    # One at a time: the headphones take a single control connection.
+    with open(os.path.join(DATA, "lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        s = load()
+        draft = s.get("draft") or s.get("eq")
+        if cmd in ("band", "suggest"):
+            if not draft:
+                return show(s, "Read the headphones first (⌘R)", True)
+            if cmd == "band":
+                i = int(args[0])
+                draft[i] = max(-10, min(10, draft[i] + int(args[1])))
+            else:
+                draft = list(SUGGESTED)
+            s["draft"] = draft
+            save(s)
+            return show(s)
+        if cmd == "read":
+            new = helper("get")
+        elif cmd == "toggle":
+            if args[0] not in s:
+                return show(s, "Read the headphones first (⌘R)", True)
+            new = helper("set", args[0], "0" if s[args[0]] else "1")
+        elif cmd == "apply":
+            if not draft:
+                return show(s, "Read the headphones first (⌘R)", True)
+            new = helper("set", "eq", ",".join(map(str, draft)))
+        else:
+            # Redrawing the picker may report its own value back: nothing to do.
+            if args[0] == "preset" and args[1] == s.get("preset"):
+                return show(s)
+            new = helper("set", *args)
+        if "error" in new:
+            return show(s, new["error"], True)
+        # Only an EQ draft that is still waiting survives a change of something else.
+        eq_changed = cmd in ("read", "apply") or args[0] == "preset"
+        if not eq_changed and s.get("draft"):
+            new["draft"] = s["draft"]
+        save(new)
+        show(new)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:  # never break the panel
+        print(json.dumps({"update": {"ids": {"status": {"text": "Error: %s" % exc, "colour": "systemRedColor"}}}}))
